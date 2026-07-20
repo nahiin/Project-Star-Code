@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkstar_lms=self.webpackChunkstar_lms||[]).push([[843],{1843:(e,s,n)=>{n.r(s),n.d(s,{default:()=>i});n(5043);var r=n(5431),t=n(630),a=n(579);const{Title:c,Paragraph:l}=r.A;const i=function(){return(0,a.jsxs)(t.A,{children:[(0,a.jsx)(c,{level:4,children:"Coming soon"}),(0,a.jsx)(l,{children:"This section does not have a screen wired up yet."})]})}}}]);
+//# sourceMappingURL=843.6fc24cfd.chunk.js.map

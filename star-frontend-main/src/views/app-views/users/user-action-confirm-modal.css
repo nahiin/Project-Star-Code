@@ -1,0 +1,72 @@
+@import './UserDetails/user-details-modal-shared.css';
+@import './create-user-modal.css';
+
+.user-action-confirm-modal-wrap .ant-modal-body {
+  padding: 0 !important;
+}
+
+.user-action-confirm-modal__header {
+  padding: 22px 24px 0;
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+.user-action-confirm-modal__body {
+  padding: 12px 24px 24px;
+  background: #ffffff;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #595959;
+}
+
+.user-action-confirm-modal__footer {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 22px;
+  background: #ffffff;
+  border-radius: 0 0 16px 16px;
+}
+
+.user-action-confirm-modal__footer .ant-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+}
+
+.user-action-confirm-modal__cancel.ant-btn {
+  background: #ffffff !important;
+  border: 1px solid #da9100 !important;
+  color: #da9100 !important;
+}
+
+.user-action-confirm-modal__cancel.ant-btn:not(:disabled):hover {
+  background: #fffbeb !important;
+  border-color: #c8920a !important;
+  color: #c8920a !important;
+}
+
+.user-action-confirm-modal__confirm--gold.ant-btn-primary {
+  background: #da9100 !important;
+  border-color: #da9100 !important;
+  color: #ffffff !important;
+}
+
+.user-action-confirm-modal__confirm--gold.ant-btn-primary:not(:disabled):hover {
+  background: #c8920a !important;
+  border-color: #c8920a !important;
+}
+
+.user-action-confirm-modal__confirm--danger.ant-btn-primary {
+  background: #d32f2f !important;
+  border-color: #d32f2f !important;
+  color: #ffffff !important;
+}
+
+.user-action-confirm-modal__confirm--danger.ant-btn-primary:not(:disabled):hover {
+  background: #b71c1c !important;
+  border-color: #b71c1c !important;
+}

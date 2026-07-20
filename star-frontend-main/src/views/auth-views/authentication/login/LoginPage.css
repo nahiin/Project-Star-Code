@@ -1,0 +1,164 @@
+/* Split login: stack on small screens, side-by-side from md up */
+
+.login-split-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-split-row {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 !important;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .login-split-row {
+    flex-wrap: nowrap;
+  }
+}
+
+.login-hero {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 767px) {
+  /* Hero image hidden on small screens — form only */
+  .login-hero {
+    display: none !important;
+  }
+
+  .login-hero-copy,
+  .login-hero-gradient {
+    display: none;
+  }
+
+  .login-form-panel {
+    min-height: 100vh;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .login-hero {
+    min-height: 100vh;
+    flex: 0 0 46%;
+    max-width: 50%;
+  }
+}
+
+.login-hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.login-hero-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 24px 32px;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .login-hero-copy {
+    padding: 40px 36px 48px;
+  }
+}
+
+.login-form-panel {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px 28px;
+  background: #fff;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .login-form-panel {
+    flex: 1 1 54%;
+    min-width: 0;
+    padding: 40px 32px 36px;
+  }
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-lang {
+  margin-top: auto;
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-lang-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 4px;
+  background: #f3f4f6;
+  gap: 4px;
+}
+
+.login-lang-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+}
+
+.login-lang-btn-active {
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.login-signup-link {
+  color: #d99a29;
+  font-weight: 600;
+}
+
+.login-signup-link:hover {
+  color: #c28a24;
+}
+
+/* Browsers (especially Chrome) tint autofilled inputs; keep the same white surface as empty fields. */
+.login-form-inner input.ant-input:-webkit-autofill,
+.login-form-inner input.ant-input:-webkit-autofill:hover,
+.login-form-inner input.ant-input:-webkit-autofill:focus,
+.login-form-inner input.ant-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+  caret-color: #1a1a1a;
+}
+
+.login-form-inner input.ant-input:autofill,
+.login-form-inner input.ant-input:autofill:hover,
+.login-form-inner input.ant-input:autofill:focus {
+  box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: #1a1a1a;
+  caret-color: #1a1a1a;
+}

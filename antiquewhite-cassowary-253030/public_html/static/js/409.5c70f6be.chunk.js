@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkstar_lms=self.webpackChunkstar_lms||[]).push([[409],{5409:(t,s,e)=>{e.r(s),e.d(s,{default:()=>n});e(5043);var r=e(4135),a=e(9421),c=e(3216),u=e(579);const n=function(){const t=(0,c.Zp)();return(0,u.jsx)(r.Ay,{status:"403",title:"403",subTitle:"Sorry, you are not authorized to access this page.",extra:(0,u.jsx)(a.Ay,{type:"primary",onClick:()=>t(-1),children:"Go Back"})})}}}]);
+//# sourceMappingURL=409.5c70f6be.chunk.js.map

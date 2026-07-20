@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkstar_lms=self.webpackChunkstar_lms||[]).push([[382],{5382:(t,s,e)=>{e.r(s),e.d(s,{AuthLayout:()=>u,default:()=>c});e(5043);var h=e(8750),n=e(579);const r=h.A.div((()=>({height:"100vh"})));function u(t){let{children:s}=t;return(0,n.jsx)(r,{children:s})}const c=u}}]);
+//# sourceMappingURL=382.0d0eec2b.chunk.js.map

@@ -1,0 +1,392 @@
+/* Tables: no inner grid — only outer left + right borders (first/last edge) */
+
+.subscriptions-table-edge {
+  border-left: 1px solid #e8e8e8;
+  border-right: 1px solid #e8e8e8;
+  background: #fff;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subscriptions-table-edge--with-bulk .users-bulk-bar + .ant-table-wrapper .ant-table-thead > tr > th {
+  border-top: none;
+}
+
+.subscriptions-table-edge .users-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #c8920a;
+  border-left: 1px solid #e8e8e8;
+  border-right: 1px solid #e8e8e8;
+}
+
+.subscriptions-table-edge .users-bulk-bar__label {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.subscriptions-table-edge .users-bulk-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.subscriptions-table-edge .users-bulk-bar__btn.ant-btn {
+  height: 36px;
+  padding: 0 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #fff;
+  color: #c8920a;
+  box-shadow: none;
+}
+
+.subscriptions-table-edge .users-bulk-bar__btn.ant-btn:not(:disabled):hover {
+  background: #fffbf0;
+  border-color: #fff;
+  color: #b07f08;
+}
+
+.subscriptions-table-edge .ant-table {
+  border: none !important;
+}
+
+.subscriptions-table-edge .ant-table-container,
+.subscriptions-table-edge .ant-table-container table {
+  border: none !important;
+}
+
+.subscriptions-table-edge .ant-table-cell,
+.subscriptions-table-edge .ant-table-thead > tr > th,
+.subscriptions-table-edge .ant-table-tbody > tr > td {
+  border-inline-end: none !important;
+  border-inline-start: none !important;
+  border-block-end: none !important;
+  border-block-start: none !important;
+}
+
+.subscriptions-table-edge .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+.subscriptions-table-edge .ant-table-ping-left .ant-table-cell-fix-left-first::after,
+.subscriptions-table-edge .ant-table-ping-right .ant-table-cell-fix-right-first::after {
+  box-shadow: none !important;
+}
+
+/* Subscription plan create / edit modal */
+.subscription-plan-form__section-title {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.subscription-plan-form__panel {
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #ffffff;
+  margin-bottom: 20px;
+}
+
+.subscription-plan-form__features-grid .ant-checkbox-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  width: 100%;
+}
+
+.subscription-plan-form__features-grid .ant-checkbox-wrapper {
+  margin-inline-start: 0 !important;
+  align-items: flex-start;
+}
+
+.subscription-plan-form__visibility .ant-radio-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  width: 100%;
+}
+
+.subscription-plan-form__visibility .ant-radio-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  flex: 1 1 200px;
+  min-width: 200px;
+  max-width: 100%;
+}
+
+.subscription-plan-form__visibility .ant-radio-wrapper::after {
+  display: none;
+}
+
+.subscription-plan-form__visibility .ant-radio {
+  align-self: center;
+  top: 0 !important;
+}
+
+.subscription-plan-form__visibility .ant-radio + span {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-inline-start: 10px !important;
+  line-height: 1.35;
+}
+
+.subscription-plan-form__visibility-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subscription-plan-form__visibility-title {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1a1a1a;
+  line-height: 1.35;
+}
+
+.subscription-plan-form__visibility-desc {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #888;
+  line-height: 1.4;
+}
+
+.subscription-plan-form .ant-form-item-label > label {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.subscription-plan-form .ant-input,
+.subscription-plan-form .ant-input-number,
+.subscription-plan-form .ant-select-selector {
+  border-radius: 8px !important;
+}
+
+/* Create / edit plan modal footer — equal-width Cancel + primary */
+.subscription-plan-modal-footer {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.subscription-plan-modal-footer .ant-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+}
+
+.subscription-plan-modal-footer__cancel.ant-btn {
+  background: #ffffff !important;
+  border: 1px solid #d4a017 !important;
+  color: #d4a017 !important;
+}
+
+.subscription-plan-modal-footer__cancel.ant-btn:not(:disabled):hover {
+  background: #fffbf0 !important;
+  border-color: #c8920a !important;
+  color: #c8920a !important;
+}
+
+.subscription-plan-modal-footer__submit.ant-btn-primary {
+  background: #da9100 !important;
+  border-color: #da9100 !important;
+  color: #ffffff !important;
+}
+
+.subscription-plan-modal-footer__submit.ant-btn-primary:not(:disabled):hover {
+  background: #c8920a !important;
+  border-color: #c8920a !important;
+  color: #ffffff !important;
+}
+
+/* Active subscriptions + billing — search & filter toolbar */
+.subscriptions-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.subscriptions-toolbar__search {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .subscriptions-toolbar__search {
+    flex: 1 1 280px;
+    max-width: min(560px, 100%);
+  }
+}
+
+.subscriptions-toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .subscriptions-toolbar__filters {
+    flex: 1 1 auto;
+    width: auto;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}
+
+.subscriptions-toolbar__field {
+  flex: 1 1 calc(50% - 6px);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.subscriptions-toolbar__field--select,
+.subscriptions-toolbar__field--range,
+.subscriptions-toolbar__field--search-input {
+  width: 100%;
+}
+
+.subscriptions-toolbar__field--select .ant-select {
+  width: 100% !important;
+}
+
+.subscriptions-toolbar__field--range.ant-picker {
+  width: 100% !important;
+}
+
+.subscriptions-toolbar__field--btn {
+  flex: 1 1 100%;
+}
+
+.subscriptions-toolbar__field--btn .ant-btn {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .subscriptions-toolbar__field {
+    flex: 1 1 140px;
+  }
+
+  .subscriptions-toolbar__field--range {
+    flex: 1 1 240px;
+  }
+
+  .subscriptions-toolbar__field--btn {
+    flex: 0 0 auto;
+  }
+
+  .subscriptions-toolbar__field--btn .ant-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .subscriptions-toolbar__field--select {
+    flex: 0 0 130px;
+    max-width: 130px;
+  }
+
+  .subscriptions-toolbar__field--range {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+}
+
+/* Billing — payment history title + toolbar */
+.subscriptions-payment-history__head {
+  margin-bottom: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.subscriptions-payment-history__title {
+  margin: 0 0 12px !important;
+  color: #1a1a1a !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+@media (min-width: 768px) {
+  .subscriptions-payment-history__title {
+    margin-bottom: 0 !important;
+  }
+
+  .subscriptions-payment-history__head--stacked .subscriptions-payment-history__title {
+    margin-bottom: 12px !important;
+  }
+}
+
+/* Table footer pagination */
+.subscriptions-table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.subscriptions-table-footer__left,
+.subscriptions-table-footer__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.subscriptions-table-footer__right {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+@media (max-width: 575px) {
+  .subscriptions-table-footer__left,
+  .subscriptions-table-footer__right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .subscriptions-table-footer__right .ant-pagination {
+    flex-wrap: wrap;
+  }
+}

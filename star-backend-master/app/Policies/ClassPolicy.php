@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\ClassModel;
+use App\Models\User;
+use Illuminate\Auth\Access\Response;
+
+class ClassPolicy
+{
+    /**
+     * Determine whether the user can view any models.
+     */
+    public function viewAny(User $user): bool
+    {
+        return $user->can('view classes');
+    }
+
+    public function view(User $user, ClassModel $class): bool
+    {
+        return $user->can('view classes');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->can('create classes');
+    }
+
+    public function update(User $user, ClassModel $class): bool
+    {
+        return $user->can('update classes');
+    }
+
+    public function delete(User $user, ClassModel $class): bool
+    {
+        return $user->can('delete classes');
+    }
+}

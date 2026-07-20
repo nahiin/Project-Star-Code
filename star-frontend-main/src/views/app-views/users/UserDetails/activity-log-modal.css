@@ -1,0 +1,9 @@
+@import './user-details-modal-shared.css';
+
+.user-details-activity-log-link {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}

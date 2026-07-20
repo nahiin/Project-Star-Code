@@ -1,0 +1,13 @@
+@import './UserDetails/user-details-modal-shared.css';
+@import './create-user-modal.css';
+@import './edit-user-modal.css';
+
+.send-email-modal-wrap .ant-modal-body {
+  padding: 0 !important;
+}
+
+.send-email-modal__form .ant-input-textarea textarea {
+  border-radius: 8px !important;
+  min-height: 140px !important;
+  resize: vertical;
+}

@@ -1,0 +1,93 @@
+import React from 'react';
+import {
+  SIDE_NAV_WIDTH,
+  SIDE_NAV_COLLAPSED_WIDTH,
+  NAV_TYPE_TOP,
+  TEMPLATE,
+} from 'constants/ThemeConstant';
+import { APP_NAME } from 'configs/AppConfig';
+import { useSelector } from 'react-redux';
+import utils from 'utils';
+import { Grid } from 'antd';
+import styled from '@emotion/styled';
+
+const LogoWrapper = styled.div(() => ({
+  height: TEMPLATE.HEADER_HEIGHT,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: '0 1rem',
+  backgroundColor: 'transparent',
+  transition: 'all .2s ease',
+  overflow: 'hidden',
+}));
+
+const LogoImage = styled.img(({ width }) => ({
+  width: width,
+  height: 'auto',
+  maxWidth: '100%',
+  objectFit: 'contain',
+  transition: 'width .2s ease',
+  display: 'block',
+  flexShrink: 0,
+  willChange: 'width',
+}));
+
+const { useBreakpoint } = Grid;
+
+export function Logo({ mobileLogo, logoType }) {
+  const isMobile = !utils.getBreakPoint(useBreakpoint()).includes('lg');
+
+  const navCollapsed = useSelector((state) => state.theme.navCollapsed);
+  const navType = useSelector((state) => state.theme.navType);
+
+  const getLogoWidthGutter = () => {
+    const isNavTop = navType === NAV_TYPE_TOP;
+    if (isMobile && !mobileLogo) {
+      return 0;
+    }
+    if (isNavTop) {
+      return 'auto';
+    }
+    if (navCollapsed) {
+      return `${SIDE_NAV_COLLAPSED_WIDTH}px`;
+    }
+    return `${SIDE_NAV_WIDTH}px`;
+  };
+
+  const getLogo = () => {
+    if (logoType === 'light') {
+      if (navCollapsed) {
+        return '/img/logo-sm-white.png';
+      }
+      return '/img/logo-white.png';
+    }
+
+    if (navCollapsed) {
+      return '/img/logo-sm.png';
+    }
+    return '/img/logo.png';
+  };
+
+  const getLogoWidth = () => {
+    if (navCollapsed) {
+      return '50px';
+    }
+    return '120px';
+  };
+
+  return (
+    <LogoWrapper
+      className={isMobile && !mobileLogo ? 'd-none' : 'logo'}
+      style={{ width: `${getLogoWidthGutter()}` }}
+    >
+      <LogoImage 
+        src={getLogo()} 
+        alt={`${APP_NAME} logo`}
+        width={getLogoWidth()}
+      />
+    </LogoWrapper>
+  );
+}
+
+export default Logo;

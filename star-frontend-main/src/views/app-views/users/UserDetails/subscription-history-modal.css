@@ -1,0 +1,5 @@
+@import './user-details-modal-shared.css';
+
+.sub-history-modal-wrap {
+  /* uses ud-modal-wrap via className on Modal */
+}

@@ -1,0 +1,18 @@
+@import './UserDetails/user-details-modal-shared.css';
+@import './create-user-modal.css';
+
+.edit-user-modal-wrap .ant-modal-body {
+  padding: 0 !important;
+}
+
+.edit-user-modal__cancel.ant-btn {
+  background: #ffffff !important;
+  border: 1px solid #da9100 !important;
+  color: #da9100 !important;
+}
+
+.edit-user-modal__cancel.ant-btn:not(:disabled):hover {
+  background: #fffbeb !important;
+  border-color: #c8920a !important;
+  color: #c8920a !important;
+}

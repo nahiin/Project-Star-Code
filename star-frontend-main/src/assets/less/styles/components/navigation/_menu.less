@@ -1,0 +1,194 @@
+.ant-menu {
+  font-weight: @font-weight-semibold;
+}
+
+/* Side nav (desktop sider + mobile drawer): keep first row clear of scroll clipping */
+.side-nav-menu.ant-menu.ant-menu-inline {
+  padding: 12px 0 20px;
+}
+
+/*
+ * Expanded only: collapsed menus still have class `ant-menu-inline` — do not override
+ * Ant Design's symmetric `padding-inline: calc(50% - …)` or icon + title flex, or icons shift sideways.
+ */
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu-title {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  height: auto !important;
+  line-height: 1.3 !important;
+  padding-block: 6px !important;
+  margin-block: 2px !important;
+}
+
+/* Root-level rows only — symmetric horizontal padding */
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) > .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline: 12px 10px !important;
+}
+
+/* Child / nested items: extra start indent (was flattened by the rule above applying to all items) */
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu .ant-menu-sub .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed)
+  .ant-menu-submenu
+  .ant-menu-sub
+  .ant-menu-submenu
+  > .ant-menu-submenu-title {
+  padding-inline-start: 32px !important;
+  padding-inline-end: 10px !important;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-item .ant-menu-item-icon,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu-title .ant-menu-item-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 0 !important;
+  margin-inline-end: 12px !important;
+  min-width: 24px;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-item .ant-menu-title-content,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu-title .ant-menu-title-content {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.35 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .menu-item-label {
+  justify-content: flex-start;
+}
+
+.side-nav-menu .menu-item-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.side-nav-menu .menu-item-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.side-nav-menu .menu-item-icon .anticon,
+.side-nav-menu .menu-item-icon svg {
+  vertical-align: middle;
+  display: block;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .menu-item-text {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/*
+ * Collapsed: keep Ant Design item padding (calc) for horizontal centering; center the custom label slot.
+ */
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  height: auto !important;
+  line-height: 1 !important;
+  margin-block: 2px !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item .ant-menu-item-icon,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title .ant-menu-item-icon {
+  line-height: 0 !important;
+  margin-inline: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* `flex: 1` + `min-width: 0` lets the icon SVG shrink to a vertical sliver — keep intrinsic width */
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item .ant-menu-title-content,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title .ant-menu-title-content {
+  display: flex !important;
+  flex: none !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: min-content !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-label {
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 100%;
+  flex: none !important;
+  min-width: min-content !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-icon {
+  flex-shrink: 0 !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-icon svg {
+  flex-shrink: 0 !important;
+  min-width: 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-text {
+  display: none !important;
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Selected right accent is ::after — when sider is collapsed it looks like stray pixels next to the icon */
+.ant-layout-sider-collapsed .side-nav-menu.ant-menu-inline .ant-menu-item.ant-menu-item-selected::after {
+  opacity: 0 !important;
+  transform: scaleY(0) !important;
+  content: none !important;
+}
+
+.ant-menu-item-group-title {
+  padding: 12px 24px !important;
+  color: rgba(@gray-dark, 0.6);
+  font-size: 12px !important;
+  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 15px;
+}
+
+.ant-menu-light .ant-menu-item-group-title {
+  color: rgba(@gray-dark, 0.6) !important;
+}
+
+.ant-menu-inline-collapsed .ant-menu-item-group-title {
+  display: none;
+}

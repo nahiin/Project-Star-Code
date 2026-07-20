@@ -1,0 +1,155 @@
+html,
+body,
+#root,
+.App {
+  font-family: 'Nunito', sans-serif;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: 'Nunito', sans-serif;
+}
+
+#nprogress .bar {
+  background: #DE9814 !important;
+  height: 5px !important;
+  transition: all 0.3s ease-in-out;
+}
+
+#nprogress .peg {
+  box-shadow:
+    0 0 10px #DE9814,
+    0 0 5px #DE9814;
+}
+
+/* Ant Design Progress: primary color + thicker line */
+.ant-progress-line .ant-progress-inner {
+  height: 12px !important;
+}
+.ant-progress-line .ant-progress-bg {
+  background: #DE9814 !important;
+}
+
+/*
+ * Side menu (MenuContent.js): keep in sync with _menu.less; loads with the app when theme CSS is stale.
+ */
+.ant-layout-sider-collapsed .side-nav-menu .menu-item-text,
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-text {
+  display: none !important;
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.ant-layout-sider-collapsed .side-nav-menu .menu-item-label,
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-label {
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 100%;
+  min-width: min-content !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+
+.side-nav-menu.ant-menu-inline {
+  padding: 12px 0 20px;
+}
+
+/* Expanded only — collapsed rows still have `ant-menu-inline`; avoid asymmetric padding / flex */
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu-title {
+  min-height: 44px !important;
+  height: auto !important;
+  line-height: 1.3 !important;
+  align-items: center !important;
+  padding-block: 6px !important;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) > .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline: 12px 10px !important;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu .ant-menu-sub .ant-menu-item,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed)
+  .ant-menu-submenu
+  .ant-menu-sub
+  .ant-menu-submenu
+  > .ant-menu-submenu-title {
+  padding-inline-start: 32px !important;
+  padding-inline-end: 10px !important;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-item .ant-menu-title-content,
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .ant-menu-submenu-title .ant-menu-title-content {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.3 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.side-nav-menu.ant-menu-inline:not(.ant-menu-inline-collapsed) .menu-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title {
+  overflow: visible !important;
+  justify-content: center !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item .ant-menu-title-content,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title .ant-menu-title-content {
+  display: flex !important;
+  flex: none !important;
+  width: auto !important;
+  min-width: min-content !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-label {
+  justify-content: center !important;
+  width: auto !important;
+  flex: none !important;
+  min-width: min-content !important;
+  overflow: visible !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-item .ant-menu-item-icon,
+.side-nav-menu.ant-menu-inline-collapsed .ant-menu-submenu-title .ant-menu-item-icon {
+  margin-inline: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-icon {
+  flex-shrink: 0 !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+}
+
+.side-nav-menu.ant-menu-inline-collapsed .menu-item-icon svg {
+  flex-shrink: 0 !important;
+  min-width: 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+.ant-layout-sider-collapsed .side-nav-menu.ant-menu-inline .ant-menu-item.ant-menu-item-selected::after {
+  opacity: 0 !important;
+  transform: scaleY(0) !important;
+  content: none !important;
+}

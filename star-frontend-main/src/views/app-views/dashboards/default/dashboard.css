@@ -1,0 +1,10 @@
+/* Greeting banner — full rounded rect (Ant Card was squaring top corners) */
+.dashboard-greeting-banner {
+  margin-bottom: 18px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  border: 1px solid #d4c4a8;
+  background: #fff9f0;
+  box-sizing: border-box;
+  overflow: hidden;
+}

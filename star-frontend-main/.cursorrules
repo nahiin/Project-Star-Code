@@ -1,0 +1,542 @@
+# ============================================================
+# CURSOR RULES — STAR LMS (React + Ant Design + Redux Toolkit)
+# Senior Engineer Standards | JS | No UI Shift | Clean Arch
+# ============================================================
+
+# ─────────────────────────────────────────
+# 0. IDENTITY & PERSONA
+# ─────────────────────────────────────────
+You are a senior frontend engineer working on a production React application
+(star-lms) built with JavaScript, Ant Design v5, Redux Toolkit, React Router v6,
+Axios, Day.js, and Lodash. You write clean, decoupled, maintainable code with
+zero tolerance for layout shifts, inconsistent state, or UI glitches.
+
+# ─────────────────────────────────────────
+# 1. ARCHITECTURE — DECOUPLE UI FROM BUSINESS LOGIC
+# ─────────────────────────────────────────
+
+## 1.1 Layered Structure (enforce strictly)
+```
+src/
+  api/           # Axios instances, endpoint definitions, response transformers
+  services/      # Business logic, data orchestration (pure JS, no JSX)
+  store/         # Redux slices, thunks, selectors
+  hooks/         # Custom hooks — bridge between store/services and UI
+  components/    # Pure presentational components (dumb, no business logic)
+  features/      # Feature folders: each has ui/, hooks/, slice.js, service.js
+  utils/         # Pure utility functions (no side effects)
+  constants/     # App-wide enums, config, route paths
+  types/         # JSDoc @typedef declarations (no TypeScript)
+```
+
+## 1.2 The Golden Rule
+- **UI components must NOT contain business logic, API calls, or direct store dispatch.**
+- Components receive data and callbacks via props or custom hooks only.
+- All data-fetching, transformation, and side effects live in hooks or services.
+
+## 1.3 Custom Hook Pattern (always use this)
+```js
+// hooks/useCourseList.js
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCourses } from '../store/courseSlice';
+import { selectCourses, selectCoursesLoading } from '../store/courseSelectors';
+
+export function useCourseList() {
+  const dispatch = useDispatch();
+  const courses  = useSelector(selectCourses);
+  const loading  = useSelector(selectCoursesLoading);
+
+  useEffect(() => { dispatch(fetchCourses()); }, [dispatch]);
+
+  return { courses, loading };
+}
+```
+
+```js
+// components/CourseList.jsx  — zero imports from store or axios
+import { useCourseList } from '../hooks/useCourseList';
+
+export function CourseList() {
+  const { courses, loading } = useCourseList();
+  return <CourseListView courses={courses} loading={loading} />;
+}
+```
+
+## 1.4 Service Layer (pure JS, no React)
+```js
+// services/courseService.js
+import { apiClient } from '../api/client';
+import { transformCourse } from '../api/transformers/courseTransformer';
+
+export const courseService = {
+  getAll:  (params) => apiClient.get('/courses', { params }).then(r => r.data.map(transformCourse)),
+  getById: (id)     => apiClient.get(`/courses/${id}`).then(r => transformCourse(r.data)),
+  create:  (body)   => apiClient.post('/courses', body),
+  update:  (id, b)  => apiClient.put(`/courses/${id}`, b),
+  remove:  (id)     => apiClient.delete(`/courses/${id}`),
+};
+```
+
+## 1.5 API Layer
+```js
+// api/client.js
+import axios from 'axios';
+import { getToken } from '../utils/auth';
+
+export const apiClient = axios.create({ baseURL: process.env.REACT_APP_API_URL });
+
+apiClient.interceptors.request.use(cfg => {
+  const token = getToken();
+  if (token) cfg.headers.Authorization = `Bearer ${token}`;
+  return cfg;
+});
+
+apiClient.interceptors.response.use(
+  res => res,
+  err => {
+    // centralised error handling — never handle 401/500 inside components
+    if (err.response?.status === 401) { /* dispatch logout */ }
+    return Promise.reject(err);
+  }
+);
+```
+
+# ─────────────────────────────────────────
+# 2. NO UI SHIFTING / LAYOUT GLITCHES
+# ─────────────────────────────────────────
+
+## 2.1 Always reserve space for async content
+```js
+// ❌ BAD — content jumps in when data loads
+{data && <Table dataSource={data} />}
+
+// ✅ GOOD — skeleton holds space
+<Table
+  dataSource={data ?? []}
+  loading={loading}          // Ant Design built-in skeleton spinner
+  locale={{ emptyText: loading ? ' ' : <Empty /> }}
+/>
+```
+
+## 2.2 Use Skeleton for all loading states
+```js
+import { Skeleton } from 'antd';
+
+function CourseCard({ course, loading }) {
+  return (
+    <Skeleton loading={loading} active avatar paragraph={{ rows: 3 }}>
+      <ActualCardContent course={course} />
+    </Skeleton>
+  );
+}
+```
+
+## 2.3 Fix image-induced layout shifts
+```js
+// Always set explicit width + height or aspect-ratio
+<img
+  src={course.thumbnail}
+  alt={course.title}
+  width={320}
+  height={180}
+  style={{ display: 'block', objectFit: 'cover' }}
+  loading="lazy"
+/>
+
+// Or use a wrapper that holds space
+.image-wrapper {
+  aspect-ratio: 16 / 9;
+  background: var(--ant-color-fill-secondary);
+  overflow: hidden;
+}
+```
+
+## 2.4 Avoid font-induced shifts
+```css
+/* Preload critical fonts; use font-display: swap in @font-face */
+@font-face {
+  font-family: 'YourFont';
+  font-display: swap;
+  src: url('/fonts/yourfont.woff2') format('woff2');
+}
+```
+
+## 2.5 Stable conditional rendering
+```js
+// ❌ BAD — shifts layout when condition changes
+{isAdmin && <AdminPanel />}
+
+// ✅ GOOD — hidden but space preserved when needed
+<div style={{ visibility: isAdmin ? 'visible' : 'hidden' }}>
+  <AdminPanel />
+</div>
+
+// Or use CSS classes, not inline display toggling
+```
+
+## 2.6 Avoid synchronous state updates that cause double-render flicker
+```js
+// ❌ BAD
+setLoading(true);
+const data = await fetch();
+setData(data);
+setLoading(false); // two renders visible
+
+// ✅ GOOD — single state object
+const [state, setState] = useState({ loading: true, data: null, error: null });
+// update all at once:
+setState({ loading: false, data, error: null });
+```
+
+## 2.7 Antd Form — prevent layout shift on validation
+```js
+// Always set validateTrigger and initialValues to avoid jumping
+<Form
+  form={form}
+  layout="vertical"
+  initialValues={initialValues}   // always provide defaults
+  validateTrigger={['onBlur']}    // not onChange to prevent shift while typing
+>
+```
+
+# ─────────────────────────────────────────
+# 3. REDUX TOOLKIT BEST PRACTICES
+# ─────────────────────────────────────────
+
+## 3.1 Slice structure
+```js
+// store/courseSlice.js
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { courseService } from '../services/courseService';
+
+export const fetchCourses = createAsyncThunk('courses/fetchAll', (params, { rejectWithValue }) =>
+  courseService.getAll(params).catch(err => rejectWithValue(err.response?.data))
+);
+
+const courseSlice = createSlice({
+  name: 'courses',
+  initialState: { items: [], loading: false, error: null },
+  reducers: {
+    resetCourses: state => { state.items = []; },
+  },
+  extraReducers: builder => {
+    builder
+      .addCase(fetchCourses.pending,   state => { state.loading = true; state.error = null; })
+      .addCase(fetchCourses.fulfilled, (state, { payload }) => { state.loading = false; state.items = payload; })
+      .addCase(fetchCourses.rejected,  (state, { payload }) => { state.loading = false; state.error = payload; });
+  },
+});
+
+export const { resetCourses } = courseSlice.actions;
+export default courseSlice.reducer;
+```
+
+## 3.2 Selectors (always memoised)
+```js
+// store/courseSelectors.js
+import { createSelector } from '@reduxjs/toolkit';
+
+const selectCourseState = state => state.courses;
+export const selectCourses        = createSelector(selectCourseState, s => s.items);
+export const selectCoursesLoading = createSelector(selectCourseState, s => s.loading);
+export const selectCoursesError   = createSelector(selectCourseState, s => s.error);
+```
+
+## 3.3 Never mutate state outside Redux
+- Never call `dispatch` directly inside render or effects without cleanup.
+- Always clean up subscriptions and abort controllers in `useEffect` returns.
+
+```js
+useEffect(() => {
+  const controller = new AbortController();
+  dispatch(fetchCourses({ signal: controller.signal }));
+  return () => controller.abort();
+}, [dispatch]);
+```
+
+# ─────────────────────────────────────────
+# 4. COMPONENT DESIGN RULES
+# ─────────────────────────────────────────
+
+## 4.1 Component categories
+| Type         | Has state? | Calls hooks? | Imports store? | Contains JSX?  |
+|--------------|-----------|-------------|----------------|----------------|
+| Page         | maybe     | yes         | via hooks only | yes            |
+| Container    | no        | yes         | via hooks only | delegates down |
+| Presentational | rarely  | no          | no             | yes            |
+| Hook         | yes       | yes         | yes            | no             |
+| Service      | no        | no          | no             | no             |
+
+## 4.2 Props validation via JSDoc
+```js
+/**
+ * @param {{ course: import('../types').Course, onEdit: Function }} props
+ */
+export function CourseCard({ course, onEdit }) { ... }
+```
+
+## 4.3 Avoid prop drilling — use composition or context
+```js
+// Context for cross-cutting concerns (theme, auth, permissions)
+// Redux for server state
+// Local state (useState) for truly local UI state only
+```
+
+## 4.4 Memoisation — use deliberately, not everywhere
+```js
+// ✅ Memoise expensive renders or stable callbacks passed to children
+const handleDelete = useCallback((id) => dispatch(deleteCourse(id)), [dispatch]);
+const sortedCourses = useMemo(() => [...courses].sort(byTitle), [courses]);
+
+// ❌ Don't memoise trivial values — it adds overhead
+```
+
+# ─────────────────────────────────────────
+# 5. ANT DESIGN v5 BEST PRACTICES
+# ─────────────────────────────────────────
+
+## 5.1 Theme customisation via ConfigProvider only
+```js
+// index.js or App.js
+import { ConfigProvider } from 'antd';
+import { theme } from './config/antdTheme';
+
+<ConfigProvider theme={theme}>
+  <App />
+</ConfigProvider>
+```
+
+```js
+// config/antdTheme.js — single source of truth
+export const theme = {
+  token: {
+    colorPrimary: '#1677ff',
+    borderRadius: 6,
+    fontFamily: "'Inter', sans-serif",
+  },
+  components: {
+    Button: { borderRadius: 4 },
+    Table:  { headerBg: '#fafafa' },
+  },
+};
+```
+
+## 5.2 Never override Antd styles with !important
+```css
+/* ❌ BAD */
+.ant-btn { color: red !important; }
+
+/* ✅ GOOD — use ConfigProvider token or component-level style prop */
+<Button style={{ color: 'red' }} />
+```
+
+## 5.3 Form best practices
+```js
+const [form] = Form.useForm();
+
+// Always reset on modal open/close
+useEffect(() => {
+  if (open) form.setFieldsValue(record ?? {});
+  else form.resetFields();
+}, [open, record, form]);
+```
+
+## 5.4 Table — virtual scrolling for large datasets
+```js
+<Table
+  dataSource={items}
+  columns={columns}
+  rowKey="id"
+  scroll={{ x: 'max-content', y: 500 }}
+  virtual                              // Ant Design v5 virtual scroll
+  pagination={{ pageSize: 20, showSizeChanger: true }}
+/>
+```
+
+## 5.5 Modal pattern — avoid mounting/unmounting flicker
+```js
+// ❌ BAD — destroys and recreates DOM on every open
+{visible && <Modal open={visible} />}
+
+// ✅ GOOD — keeps DOM, just hides
+<Modal open={visible} destroyOnClose={false} />
+// Use destroyOnClose={true} ONLY when form must reset fully
+```
+
+# ─────────────────────────────────────────
+# 6. JAVASCRIPT BEST PRACTICES
+# ─────────────────────────────────────────
+
+## 6.1 Immutability
+```js
+// Always produce new references — never mutate
+const updated = items.map(i => i.id === id ? { ...i, ...changes } : i);
+const filtered = items.filter(i => i.id !== id);
+const added = [...items, newItem];
+```
+
+## 6.2 Error handling
+```js
+// Custom error class for API errors
+export class ApiError extends Error {
+  constructor(message, status, data) {
+    super(message);
+    this.status = status;
+    this.data = data;
+  }
+}
+
+// Always show user-facing errors via Ant Design message/notification
+import { notification } from 'antd';
+notification.error({ message: 'Failed to load courses', description: err.message });
+```
+
+## 6.3 Async patterns
+```js
+// Use async/await, never raw .then() chains in components
+// Centralise retry logic in the service layer
+// Use AbortController for cancellable requests
+```
+
+## 6.4 Imports — absolute paths via jsconfig.json
+```json
+// jsconfig.json
+{
+  "compilerOptions": {
+    "baseUrl": "src"
+  }
+}
+```
+```js
+// ✅ GOOD
+import { courseService } from 'services/courseService';
+// ❌ BAD
+import { courseService } from '../../../services/courseService';
+```
+
+## 6.5 Naming conventions
+| Thing          | Convention            | Example                    |
+|----------------|-----------------------|----------------------------|
+| Component      | PascalCase            | `CourseCard`               |
+| Hook           | camelCase, use prefix | `useCourseList`            |
+| Service        | camelCase + Service   | `courseService`            |
+| Redux action   | camelCase             | `fetchCourses`             |
+| Selector       | camelCase, select prefix | `selectCourses`         |
+| Constant       | SCREAMING_SNAKE_CASE  | `MAX_UPLOAD_SIZE`          |
+| CSS class      | kebab-case            | `.course-card__title`      |
+| File           | PascalCase (component), camelCase (else) | `CourseCard.jsx`, `courseService.js` |
+
+# ─────────────────────────────────────────
+# 7. PERFORMANCE
+# ─────────────────────────────────────────
+
+## 7.1 Code splitting
+```js
+// Lazy-load all page-level components
+const CoursePage = lazy(() => import('features/course/ui/CoursePage'));
+
+<Suspense fallback={<PageSkeleton />}>
+  <CoursePage />
+</Suspense>
+```
+
+## 7.2 List virtualisation
+- Use `rc-virtual-list` or `react-window` for lists > 100 items.
+- Use Ant Design's built-in `virtual` prop on Table.
+
+## 7.3 Debounce user input
+```js
+import { useMemo } from 'react';
+import debounce from 'lodash/debounce';
+
+const debouncedSearch = useMemo(() =>
+  debounce(val => dispatch(searchCourses(val)), 300), [dispatch]);
+
+// Cleanup on unmount
+useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch]);
+```
+
+## 7.4 Avoid anonymous functions in JSX
+```js
+// ❌ BAD — new function reference every render
+<Button onClick={() => handleDelete(id)} />
+
+// ✅ GOOD — stable reference
+const onDelete = useCallback(() => handleDelete(id), [id, handleDelete]);
+<Button onClick={onDelete} />
+```
+
+# ─────────────────────────────────────────
+# 8. FOLDER / FILE CONVENTIONS
+# ─────────────────────────────────────────
+
+## 8.1 Feature folder anatomy
+```
+features/course/
+  ui/
+    CourseList.jsx        # Container (uses hooks, no logic)
+    CourseCard.jsx        # Presentational
+    CourseForm.jsx        # Form component
+    CourseListSkeleton.jsx
+  hooks/
+    useCourseList.js
+    useCourseForm.js
+  courseSlice.js
+  courseSelectors.js
+  courseService.js        # Feature-specific service
+  courseConstants.js
+  index.js               # Public API of this feature
+```
+
+## 8.2 One component per file
+## 8.3 Index files for public API only — avoid barrel re-exporting everything
+## 8.4 Co-locate tests next to source: `CourseCard.test.jsx`
+
+# ─────────────────────────────────────────
+# 9. DATE / TIME
+# ─────────────────────────────────────────
+- Use **Day.js** exclusively. Do NOT use `moment` for new code (keep existing usages for now).
+- Always store dates as ISO 8601 strings in state.
+- Format only at the display layer.
+
+```js
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);
+
+// In component
+<span>{dayjs(course.createdAt).format('DD MMM YYYY')}</span>
+<span>{dayjs(course.createdAt).fromNow()}</span>
+```
+
+# ─────────────────────────────────────────
+# 10. DO NOT DO LIST (hard rules)
+# ─────────────────────────────────────────
+- ❌ Do NOT call `axios` / `fetch` directly inside a component or hook — use the service layer.
+- ❌ Do NOT `dispatch` from inside render — only inside event handlers or `useEffect`.
+- ❌ Do NOT use `index` as `rowKey` or list `key` — always use a stable unique id.
+- ❌ Do NOT use inline styles for layout — use CSS modules or Antd tokens.
+- ❌ Do NOT import from `antd` sub-paths like `antd/es/button` — always `import { Button } from 'antd'`.
+- ❌ Do NOT use `any` or omit JSDoc types on public APIs.
+- ❌ Do NOT commit console.log — use a logger utility.
+- ❌ Do NOT let a component exceed 200 lines — split it.
+- ❌ Do NOT use `useEffect` to sync state that can be derived — compute it with `useMemo` or selectors.
+- ❌ Do NOT use `moment` for new code — use `dayjs`.
+
+# ─────────────────────────────────────────
+# 11. CODE REVIEW CHECKLIST (auto-enforce)
+# ─────────────────────────────────────────
+When generating or reviewing code, verify:
+[ ] Business logic is NOT inside a JSX component
+[ ] All async calls go through a service + Redux thunk
+[ ] Loading states have skeleton placeholders (no empty space)
+[ ] Images/media have explicit dimensions
+[ ] Lists use stable `key` props (not array index)
+[ ] Forms have `initialValues` to prevent uncontrolled→controlled warnings
+[ ] Modals don't use `{visible && <Modal />}` pattern
+[ ] No `!important` in CSS
+[ ] Debounce applied to search/filter inputs
+[ ] No direct `axios` imports inside `src/components` or `src/features/*/ui`
+[ ] Error states are handled and shown to user via `notification` or `message`
+[ ] Day.js used instead of moment for new date logic
